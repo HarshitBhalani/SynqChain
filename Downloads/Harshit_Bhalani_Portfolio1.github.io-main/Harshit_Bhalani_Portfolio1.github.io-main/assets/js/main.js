@@ -93,18 +93,50 @@ modalCloses.forEach((modalClose, index) => {
 });
 
 /*==================== PORTFOLIO SWIPER  ====================*/
-var swiperPortfolio = new Swiper(".portfolio__container", {
-    cssMode: true,
-    loop: true,
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any initialization code here if needed
+    console.log('Portfolio section loaded');
+    
+    // Optional: Add click animations for portfolio buttons
+    const portfolioButtons = document.querySelectorAll('.portfolio__button');
+    portfolioButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            // Add a subtle animation effect when clicking external links
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+        });
+    });
+});
 
-    navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-    },
-    pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-    },
+// Optional: Add intersection observer for portfolio items animation
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const portfolioObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe all portfolio items
+document.addEventListener('DOMContentLoaded', function() {
+    const portfolioItems = document.querySelectorAll('.portfolio__content');
+    portfolioItems.forEach(item => {
+        // Set initial state
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        
+        // Start observing
+        portfolioObserver.observe(item);
+    });
 });
 
 /*==================== TESTIMONIAL ====================*/
